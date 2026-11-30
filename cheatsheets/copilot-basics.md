@@ -94,7 +94,9 @@ public void processPayment(double amount) {
 
 ## 🎯 Language Support
 
-### Highly Supported Languages
+### Commonly Used Languages
+
+This is an illustrative set of commonly used languages, not an official support ranking. Copilot works across languages supported by the active editor and harness; availability and completion quality can vary by language, client, model, and context. See the [official Copilot feature matrix](https://docs.github.com/en/copilot/reference/copilot-feature-matrix) for feature support by IDE and version.
 
 - Python
 - JavaScript/TypeScript
@@ -171,6 +173,8 @@ Ask for the task in plain language, for example:
 | Generate tests | "Propose tests for these boundary cases."                 |
 
 Slash commands vary by editor, harness, extensions, and version. In VS Code's Copilot harness, type `/` in the chat input to see commands and installed skills available in that session.
+
+In clients that expose them, `/explain` and `/fix` remain valid slash commands. Type them in the Chat input, not the Command Palette, and confirm availability by typing `/` in the active session.
 
 ### Using Chat
 

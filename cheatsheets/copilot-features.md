@@ -36,8 +36,6 @@ Quick reference for advanced GitHub Copilot features and capabilities.
 
 Options depend on the selected client, harness, model, plan, and organization policy. Use the mode picker in your session to see what is available.
 
-### 2. GitHub Copilot Chat
-
 **Dedicated Chat Panel**
 **Open the Chat view:** `Ctrl+Alt+I` is the documented default on Windows/Linux. Shortcuts vary by OS, version, and keybinding profile; check the Keyboard Shortcuts view.
 
@@ -514,7 +512,7 @@ maintaining the same functionality"
 
 ### In VS Code
 
-Command Palette and context-menu actions depend on your editor version, selection, and enabled extensions. Search the Command Palette for `Copilot` or inspect the context menu for actions available in your setup. For Chat slash commands, type `/` in the active Copilot harness session.
+Context-menu actions depend on your editor version, selection, and enabled extensions; inspect the editor context menu for actions available in your setup. Use the Command Palette to search for Copilot commands and settings with keywords such as `GitHub Copilot`, `Copilot`, or `Chat`. For Chat slash commands, type `/` in the active Copilot harness session.
 
 ## 💡 Pro Tips
 

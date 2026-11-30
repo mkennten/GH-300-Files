@@ -90,13 +90,13 @@ Slash commands depend on the selected chat harness and installed extensions. In 
 
 #### 4. Quick Actions
 
-Context-menu actions depend on the editor, selection, and installed extensions. Check the menu in your current editor or search the Command Palette for Copilot actions.
+Context-menu actions depend on the editor, selection, and installed extensions. Check the editor context menu in your current setup. Use the Command Palette for Copilot commands and settings, searching keywords such as `GitHub Copilot`, `Copilot`, or `Chat`; context-menu actions are not Command Palette entries.
 
 #### 5. Command Palette Integration
 
 **Access:** `Ctrl+Shift+P` (Cmd+Shift+P)
 
-Search the Command Palette for `Copilot` to discover actions available in your installed editor and extension version. For chat slash commands, type `/` in the active Chat input.
+Search the Command Palette for `GitHub Copilot`, `Copilot`, or `Chat` to discover commands and settings available in your installed editor and extension version. For context-aware actions, inspect the editor context menu. For chat slash commands, type `/` in the active Chat input.
 
 ### VS Code Settings
 

@@ -28,7 +28,7 @@ Before you begin, ensure you have:
 ### Step 1: Choose an Access Path
 
 1. Review the current [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/plans).
-2. Individuals can check eligibility for Copilot Free or a paid individual plan. Verified students may be eligible for Copilot Student.
+2. Every GitHub account can use Copilot Free; paid individual plans and Copilot Student provide different access and allowances. Verified students may be eligible for Copilot Student.
 3. Organizations may provide access through a managed plan or seat. Ask your administrator about eligibility, enabled features, and policy restrictions.
 4. Plan names, included usage, prices, and offers can change. Do not assume a free trial is available; check the current plan page before signing up.
 
