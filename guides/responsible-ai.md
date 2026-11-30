@@ -367,7 +367,6 @@ semgrep --config=auto      # Multi-language
 ### Detecting Code Matches
 
 **GitHub Settings:**
-**GitHub Settings:**
 
 The current personal-account setting offers **Allow** or **Block** for suggestions matching public code. Organization-managed seats may inherit an organization or enterprise policy. In most Copilot products, Block checks a suggestion with surrounding code for a public-code match; products that do not support Block may show match details instead. Check the current [policy documentation](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies) for your account and product.
 

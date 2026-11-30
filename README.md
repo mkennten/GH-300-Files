@@ -59,8 +59,7 @@ GH-300-Files/
   - Test-driven development with Copilot
   - Common patterns and anti-patterns
 
-- [**Copilot Features**](cheatsheets/copilot-features.md) - Advanced features and capabilities
-- [**Copilot Features**](cheatsheets/copilot-features.md) - Interaction modes, agent review, and optional customizations
+- [**Copilot Features**](cheatsheets/copilot-features.md) - Advanced features, interaction modes, agent review, and optional customizations
   - Inline suggestions, next edit suggestions, Chat, and agent workflows
   - Context, permission review, and change verification
   - Session-specific command discovery
@@ -70,12 +69,8 @@ GH-300-Files/
 
 #### Prompt Templates
 
-#### Prompt Templates
-
 - [Function generation](templates/prompt-templates/function-generation.md)
 - [Class creation](templates/prompt-templates/class-creation.md)
-
-#### Code Snippets
 
 #### Code Snippets
 
@@ -85,7 +80,6 @@ GH-300-Files/
 
 Comprehensive guides for deeper understanding:
 
-- [**Getting Started**](guides/getting-started.md) - Complete beginner's guide
 - [**Getting Started**](guides/getting-started.md) - Complete beginner's guide
   - Current account and editor setup
   - Inline suggestions, Chat, and a scoped agent exercise
