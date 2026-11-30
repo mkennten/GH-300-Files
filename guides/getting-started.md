@@ -16,129 +16,91 @@ A comprehensive guide to installing, configuring, and using GitHub Copilot for t
 
 Before you begin, ensure you have:
 
-- **GitHub Account**: Active GitHub account (free or paid)
-- **GitHub Copilot Subscription**: Individual, Business, or Enterprise
-- **Supported IDE**: One of the following:
-  - Visual Studio Code (1.74.0 or later)
-  - Visual Studio 2022 (17.4 or later)
-  - JetBrains IDEs (2022.3 or later)
-  - Neovim (0.6 or later)
-  - Other supported editors
+- **GitHub Account**: Sign in with the account that has Copilot access.
+- **Copilot Access**: This may be Copilot Free, an eligible education plan, an individual plan, or an organization-provided seat; available features depend on plan and policy.
+- **Supported Editor**: Check the current [Copilot setup guide](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension) for your editor and version.
 
 - **Internet Connection**: Required for Copilot to function
 - **Programming Knowledge**: Basic understanding of at least one programming language
 
 ## Getting Access
 
-### Step 1: Sign Up for GitHub Copilot
+### Step 1: Choose an Access Path
 
-1. **Visit GitHub Copilot page**: https://github.com/features/copilot
-2. **Choose a plan**:
-   - **Individual**: Personal use ($10/month or $100/year)
-   - **Business**: Team use ($19/user/month)
-   - **Enterprise**: Large organizations (custom pricing)
-   - **Free**: Students, teachers, and open source maintainers
+1. Review the current [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/plans).
+2. Every GitHub account can use Copilot Free; paid individual plans and Copilot Student provide different access and allowances. Verified students may be eligible for Copilot Student.
+3. Organizations may provide access through a managed plan or seat. Ask your administrator about eligibility, enabled features, and policy restrictions.
+4. Plan names, included usage, prices, and offers can change. Do not assume a free trial is available; check the current plan page before signing up.
 
-3. **Start Free Trial**: 30-day free trial available for new users
+### Step 2: Verify Access and Usage
 
-### Step 2: Verify Access
+1. Open [Copilot settings](https://github.com/settings/copilot) and confirm the signed-in GitHub account and available access.
+2. Check the Copilot usage dashboard for your plan's current allowance and consumption. Chat and other model-based features use GitHub AI Credits; the amount depends on factors such as model and interaction size. Inline completions can have separate limits and billing treatment.
+3. Most current plans use AI Credits. A legacy premium-request model remains for some existing Copilot Pro or Pro+ annual subscribers who stayed on that billing model; see GitHub's [legacy billing guidance](https://docs.github.com/en/copilot/concepts/billing/copilot-requests).
+4. If your organization provides Copilot, ask your administrator about seat assignment, spending controls, and feature policies.
 
-1. Go to https://github.com/settings/copilot
-2. You should see your subscription status
-3. Configure settings if needed:
-   - Suggestions matching public code
-   - Telemetry preferences
-   - Editor settings
+Copilot usage and GitHub Codespaces compute or storage are billed separately. Check the current [Codespaces billing guidance](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) before starting a Codespace.
 
-### For Students and Teachers
+### Education Eligibility
 
-Free access available through GitHub Education:
-
-1. Visit: https://education.github.com
-2. Apply for Student Developer Pack or Teacher Benefits
-3. Verify your academic status
-4. Access Copilot from your account settings
+Verified students may qualify for Copilot Student through [GitHub Education](https://education.github.com). Eligibility and verification requirements can change; follow the current Education guidance and check your account for access after verification. Do not assume every teacher or student receives the same plan or allowance.
 
 ## Installation
 
 ### Visual Studio Code
 
-#### Method 1: Extension Marketplace
+#### Recommended setup
 
-1. Open VS Code
-2. Click Extensions icon (Ctrl+Shift+X / Cmd+Shift+X)
-3. Search for "GitHub Copilot"
-4. Click "Install" on these extensions:
-   - **GitHub Copilot** (code completions)
-   - **GitHub Copilot Chat** (chat interface)
-5. Click "Sign in to GitHub" when prompted
-6. Authorize in your browser
-7. Return to VS Code
-
-#### Method 2: Command Palette
-
-1. Open Command Palette (Ctrl+Shift+P / Cmd+Shift+P)
-2. Type: "Extensions: Install Extensions"
-3. Search for "GitHub Copilot"
-4. Install and authenticate
-
-#### Verify Installation
-
-1. Check bottom right of VS Code status bar
-2. Look for Copilot icon
-3. Icon shows: ✓ (active) or × (inactive)
-4. Click icon to see status details
+1. Hover over the Copilot icon in the Status Bar and select **Use AI Features**.
+2. Sign in with the GitHub account that has Copilot access. If eligible, signing in can enroll you in Copilot Free.
+3. VS Code installs the required extensions automatically; you do not need to install separate Copilot and Chat extensions manually.
+4. Use the Copilot status menu to check the active account and service state. See the current [VS Code setup guide](https://code.visualstudio.com/docs/setup/copilot) if the labels or flow differ in your version.
 
 ### Visual Studio 2022
 
-1. Open Visual Studio
-2. Go to **Extensions > Manage Extensions**
-3. Search for "GitHub Copilot"
-4. Click "Download"
-5. Close Visual Studio to start installation
-6. Reopen Visual Studio
-7. Sign in: **Tools > Options > GitHub > Copilot**
-8. Authenticate with GitHub
+For Visual Studio 2022 version 17.10 or later, Copilot is included as a built-in component. Sign in to Visual Studio with the GitHub account that has Copilot access, then use the Copilot status icon in the upper-right area to check its state. Older versions have a different setup flow. Follow Microsoft's current [installation and state guidance](https://learn.microsoft.com/en-us/visualstudio/ide/visual-studio-github-copilot-install-and-states).
 
 ### JetBrains IDEs (IntelliJ, PyCharm, WebStorm, etc.)
 
-1. Open your JetBrains IDE
-2. Go to **Settings/Preferences** (Ctrl+Alt+S / Cmd+,)
-3. Navigate to **Plugins**
-4. Search for "GitHub Copilot"
-5. Click "Install"
-6. Restart IDE
-7. Sign in when prompted
+Install the GitHub Copilot plugin from your IDE's Plugins Marketplace, restart if prompted, and sign in with the GitHub account that has Copilot access. IDE and plugin requirements change; check the current [GitHub setup guide](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension) for your JetBrains version.
 
 ### GitHub Copilot CLI
 
-Install command-line interface:
+The current Copilot CLI runs in a terminal on Linux, macOS, and Windows (PowerShell or WSL). Access requires an eligible Copilot plan unless you configure an eligible alternative provider, and an organization administrator can disable CLI access.
+
+Install using one of GitHub's documented methods. On Windows, use WinGet:
+
+```powershell
+winget install GitHub.Copilot
+```
+
+Or install with npm on supported platforms (Node.js 22 or later):
 
 ```bash
-# Install via npm
-npm install -g @githubnext/github-copilot-cli
-
-# Authenticate
-github-copilot-cli auth
-
-# Verify
-github-copilot-cli --version
+npm install -g @github/copilot
 ```
+
+Start `copilot` from a project directory you trust. On first launch, confirm the directory only if you trust its contents; use `/login` if prompted to authenticate. Copilot CLI can read, modify, and execute files in the trusted directory, and may request permission for tools. Review each request and its scope before approving it.
+
+For a first, read-only prompt, try: `Summarize @README.md and list the test files. Do not edit files or run commands.` See the current [installation guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) and [usage guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview) for platform and account details.
 
 ## First Steps
 
 ### 1. Verify Copilot is Active
 
 **VS Code:**
+
 - Check status bar for Copilot icon
 - Icon should show checkmark (✓)
 - Click icon to see details
 
 **Visual Studio:**
+
 - Check status bar bottom right
 - Look for "Copilot" indicator
 
 **JetBrains:**
+
 - Check bottom status bar
 - Copilot icon should be visible
 
@@ -157,6 +119,7 @@ github-copilot-cli --version
 ```
 
 **Access Settings:**
+
 - File > Preferences > Settings (Ctrl+,)
 - Search for "Copilot"
 - Adjust preferences
@@ -166,16 +129,19 @@ github-copilot-cli --version
 Create a simple test file to try Copilot:
 
 **JavaScript/TypeScript:**
+
 ```javascript
 // test.js or test.ts
 ```
 
 **Python:**
+
 ```python
 # test.py
 ```
 
 **Java:**
+
 ```java
 // Test.java
 ```
@@ -201,6 +167,7 @@ Let's generate your first function with Copilot!
    - You'll see ghost text (gray)
 
 4. **Review the suggestion:**
+
 ```python
 def calculate_circle_area(radius):
     import math
@@ -212,6 +179,7 @@ def calculate_circle_area(radius):
    - Or **Esc** to reject
 
 6. **Test the generated code:**
+
 ```python
 # Test it
 print(calculate_circle_area(5))  # Should print ~78.54
@@ -222,6 +190,7 @@ print(calculate_circle_area(5))  # Should print ~78.54
 Try getting alternative suggestions:
 
 1. **Write the same comment again:**
+
 ```javascript
 // Function to reverse a string
 ```
@@ -233,17 +202,17 @@ Try getting alternative suggestions:
    - Press **Alt+[** (Windows/Linux) or **Option+[** (Mac) for previous
 
 4. **Or see all 10 suggestions:**
-   - Press **Ctrl+Enter** (Windows/Linux/Mac)
-   - A panel opens with all suggestions
-   - Click to select one
+5. **To compare alternatives:**
+   - Use the next and previous controls in the inline suggestion toolbar, or check the Keyboard Shortcuts view for commands available in your editor version.
 
 ### Exercise 3: Using Copilot Chat
 
 1. **Open Copilot Chat:**
-   - Press **Ctrl+Shift+I** (Cmd+Shift+I on Mac)
+   - In current VS Code documentation, **Ctrl+Alt+I** is the default on Windows/Linux. Shortcuts vary by operating system, version, and keybinding profile; check the Keyboard Shortcuts view or use the Chat icon.
    - Or click Chat icon in sidebar
 
 2. **Ask a question:**
+
 ```
 "How do I read a JSON file in Python?"
 ```
@@ -254,6 +223,7 @@ Try getting alternative suggestions:
    - Suggests best practices
 
 4. **Try follow-up questions:**
+
 ```
 "Now add error handling to that code"
 ```
@@ -266,6 +236,7 @@ Try getting alternative suggestions:
    - Press **Ctrl+I** (Cmd+I on Mac)
 
 3. **Type a request:**
+
 ```
 "Add type hints to this function"
 ```
@@ -276,25 +247,29 @@ Try getting alternative suggestions:
 
 ## Understanding Copilot Behavior
 
+### Exercise 5: Review a small agent task
+
+Use a disposable practice project you trust that already has a small function and its tests. Do not use production code or sensitive data for this first task.
+
+1. In Chat, choose Ask if that mode is available. Attach the relevant source and test files with `#` references or Add Context, then ask Copilot to explain the behavior and point to the tests without making changes.
+2. Check the explanation against the files. If your client offers Agent mode, start a separate, narrowly scoped task. For example: `Using #src/calculator.py and #tests/test_calculator.py, add one test for the zero-input case. Do not change production code or unrelated files. Tell me the test command before running it.` Replace the example paths and case with files from your project.
+3. Review the proposed work and any tool permission requests. Manual permissions do not prompt for every file edit; edits may already be saved. Inspect the diff and all changed and untracked files before keeping the result.
+4. Ask Copilot to run the relevant test command, then inspect the actual command and output. Run the tests yourself when possible; a summary that tests passed is not proof they ran.
+5. If the result is unexpected, stop and inspect the workspace. Stopping does not undo completed actions, and checkpoints do not reverse terminal commands or external changes. See the [VS Code security guidance](https://code.visualstudio.com/docs/agents/run/security#_approvals-and-review).
+
+Mode names and controls vary by client, harness, plan, and organization policy. Use the mode picker and type `/` in the chat input to discover the options available in your session.
+
 ### How Copilot Works
 
-**Input Processing:**
-- Reads current file content
-- Considers open files in editor
-- Analyzes cursor position
-- Reviews recent changes
+Context and capabilities depend on the surface and workflow:
 
-**Context Window:**
-- ~8000 tokens of context
-- Includes comments and code
-- Prioritizes nearby code
-- Considers file type and language
+- **Inline suggestions** use the current editing context and can draw on open files. Review each suggestion before accepting it.
+- **Chat** uses the prompt and context you explicitly add, such as selected code, files, folders, symbols, or search results. Opening a file does not guarantee that its full contents are attached to a chat request.
+- **Agent workflows** can search and read accessible files, edit files, and run tools or commands when permitted. Review their actions and results.
+- **Models and context limits** vary by model, client, plan, and policy. There is no single fixed context-window size or one model used for every Copilot interaction.
+- **Memory and instructions** are optional and surface- or policy-dependent. Memory can preserve selected repository facts or preferences when available and enabled; instructions guide responses but are not security controls.
 
-**Suggestion Generation:**
-- Uses OpenAI Codex model
-- Trained on public code
-- Generates multiple options
-- Ranks by relevance
+For current UI and model options, see the [VS Code AI features guide](https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet), [chat context guide](https://code.visualstudio.com/docs/chat/copilot-chat-context), and [Copilot Memory documentation](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory).
 
 ### What Influences Suggestions
 
@@ -323,32 +298,23 @@ Try getting alternative suggestions:
 
 ### What Copilot Knows
 
-**Copilot Can:**
-- Generate functions and classes
-- Write tests
-- Add documentation
-- Fix syntax errors
-- Complete repetitive code
-- Suggest algorithms
-- Work with frameworks
+Capabilities and context depend on the editor, workflow, account, and enabled tools. Inline suggestions use the current editing context. Chat can use context you attach or select. Agent workflows may search and read workspace files, run commands, or use configured tools and connected services when permitted. Review requested actions and results, and grant only the access needed for the task.
 
-**Copilot Cannot:**
-- Access your local files (except open in editor)
-- Read your secrets or environment variables
-- Execute code
-- Access external databases
-- Browse the internet
-- Remember between sessions (unless in current context)
+Do not assume that a file is protected because it is closed, outside the workspace, or contains a secret. Do not put credentials or sensitive data in prompts or files supplied as context. Possible access is not the same as automatic collection or model training; review the current [Copilot policies](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies), [content exclusion limitations](https://docs.github.com/en/copilot/concepts/context/content-exclusion), and your organization's rules.
+
+Copilot can produce incorrect or insecure output and cannot guarantee that code fits your requirements, is license-compatible, or is safe to deploy. Review, test, and validate generated work.
 
 ### Response Time
 
 **Typical delays:**
+
 - Instant completions: Common patterns
 - 1-2 seconds: Complex functions
 - 3-5 seconds: Large code blocks
 - May vary with connection speed
 
 **If slow:**
+
 - Check internet connection
 - Reduce open files
 - Restart IDE
@@ -366,11 +332,13 @@ Try getting alternative suggestions:
    - Click icon for details
 
 2. **Check Subscription**
-   - Visit: github.com/settings/copilot
-   - Ensure subscription is active
-   - Verify payment if needed
+   - Confirm VS Code is signed in to the GitHub account with Copilot access.
+   - If access is organization-provided, check with your administrator about seat assignment and policy.
+   - Review the [Copilot usage dashboard](https://code.visualstudio.com/docs/agents/agent-troubleshooting/faq#_how-can-i-monitor-my-copilot-usage) for your current allowance and consumption.
+   - Check [GitHub service status](https://www.githubstatus.com/) if the service appears unavailable.
 
 3. **Enable Suggestions**
+
 ```json
 // VS Code settings.json
 {
@@ -406,6 +374,7 @@ Try getting alternative suggestions:
    - Be consistent
 
 3. **Provide Examples**
+
 ```python
 # Format phone numbers
 # Example: "1234567890" -> "(123) 456-7890"
@@ -425,15 +394,9 @@ Try getting alternative suggestions:
    - Check for updates
    - Install latest version
 
-2. **Clear Extension Cache**
-```bash
-# Close VS Code
-# Delete cache (Windows)
-rd /s /q "%APPDATA%\Code\User\globalStorage\github.copilot"
-
-# Delete cache (Mac/Linux)
-rm -rf ~/.config/Code/User/globalStorage/github.copilot
-```
+2. **Avoid manual cache deletion as a generic fix**
+   - Extension storage locations and effects vary by platform and version.
+   - Follow current official troubleshooting guidance or ask your administrator before removing extension data; treat deletion as a verified last resort.
 
 3. **Reinstall Extension**
    - Uninstall Copilot
@@ -444,19 +407,21 @@ rm -rf ~/.config/Code/User/globalStorage/github.copilot
 
 **Connection Problems:**
 
-1. **Check Firewall**
-   - Allow VS Code through firewall
-   - Whitelist api.github.com
-   - Check proxy settings
+1. **Check account, service, and network status**
+   - Confirm your Copilot access and organization policy
+   - Check [GitHub service status](https://www.githubstatus.com/) and the affected editor's [VS Code network diagnostics](https://code.visualstudio.com/docs/agents/agent-troubleshooting/troubleshooting#_collect-network-diagnostics)
+   - Ask your administrator which services and proxy settings are required for your environment
 
 2. **Proxy Configuration**
+
 ```json
-// VS Code settings.json
+// VS Code settings.json, when your environment requires a proxy
 {
-  "http.proxy": "http://proxy.company.com:8080",
-  "http.proxyStrictSSL": false
+  "http.proxy": "http://proxy.company.com:8080"
 }
 ```
+
+    - Do not disable certificate verification. If a managed proxy intercepts HTTPS, ask your administrator to configure its trusted certificate using the current [VS Code network guidance](https://code.visualstudio.com/docs/setup/network).
 
 3. **VPN Issues**
    - Try disconnecting VPN
@@ -474,8 +439,7 @@ rm -rf ~/.config/Code/User/globalStorage/github.copilot
 
 2. **Practice Exercises:**
    - Complete [Exercises](../cheatsheets/exercises.md)
-   - Start with Level 1
-   - Progress gradually
+   - Follow the entry point listed for each exercise; some use a GitHub exercise page and others use Codespaces.
 
 3. **Explore Advanced Features:**
    - Try Copilot Chat
@@ -503,17 +467,18 @@ rm -rf ~/.config/Code/User/globalStorage/github.copilot
 
 **Essential Shortcuts (VS Code):**
 
-| Action | Shortcut |
-|--------|----------|
-| Accept | Tab |
-| Reject | Esc |
-| Next suggestion | Alt+] (Option+]) |
-| Previous | Alt+[ (Option+[) |
-| Open Chat | Ctrl+Shift+I (Cmd+Shift+I) |
-| Inline Chat | Ctrl+I (Cmd+I) |
-| All suggestions | Ctrl+Enter |
+| Action            | Shortcut                                                                     |
+| ----------------- | ---------------------------------------------------------------------------- |
+| Accept            | Tab                                                                          |
+| Reject            | Esc                                                                          |
+| Next suggestion   | Alt+] (Option+])                                                             |
+| Previous          | Alt+[ (Option+[)                                                             |
+| Open Chat         | Ctrl+Alt+I (Windows/Linux default); check Keyboard Shortcuts on other setups |
+| Inline Chat       | Ctrl+I (Cmd+I)                                                               |
+| Show alternatives | Use the inline suggestion toolbar; check Keyboard Shortcuts                  |
 
 **First Steps:**
+
 1. ✓ Install extension
 2. ✓ Sign in to GitHub
 3. ✓ Verify active status
@@ -525,4 +490,4 @@ rm -rf ~/.config/Code/User/globalStorage/github.copilot
 
 **Congratulations!** You're now ready to use GitHub Copilot effectively. Practice regularly, and you'll become proficient in AI-assisted development!
 
-*For questions or issues, refer to the [Troubleshooting](#troubleshooting) section or visit the [GitHub Copilot documentation](https://docs.github.com/en/copilot).*
+_For questions or issues, refer to the [Troubleshooting](#troubleshooting) section or visit the [GitHub Copilot documentation](https://docs.github.com/en/copilot)._

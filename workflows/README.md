@@ -17,6 +17,7 @@ This directory provides guidance on:
 ### Test-Driven Development (TDD)
 
 **Step 1: Write Test First**
+
 ```python
 # test_calculator.py
 def test_add_positive_numbers():
@@ -30,12 +31,14 @@ def test_add_mixed_numbers():
 ```
 
 **Step 2: Generate Implementation**
+
 ```python
 # calculator.py
 # Implement add function to pass the tests above
 ```
 
 **Step 3: Refine and Verify**
+
 - Review generated code
 - Run tests
 - Refine if needed
@@ -60,6 +63,7 @@ def test_add_mixed_numbers():
 ### Refactoring Workflow
 
 1. **Analyze Current Code**
+
 ```
 Ask Copilot:
 "What are potential improvements for this code?"
@@ -67,17 +71,20 @@ Ask Copilot:
 ```
 
 2. **Plan Refactoring**
+
 ```
 "Break this function into smaller functions"
 "Apply the Strategy pattern here"
 ```
 
 3. **Execute Changes**
+
 - Use inline chat for transformations
 - Generate new structure
 - Maintain test coverage
 
 4. **Verify**
+
 - Run existing tests
 - Generate new tests if needed
 - Review with team
@@ -85,12 +92,11 @@ Ask Copilot:
 ### Documentation Workflow
 
 1. **Code Documentation**
-```python
-# Select function and use /doc command
-# Copilot generates docstring
-```
+
+Select or attach the relevant function, then ask Chat or an agent to draft a docstring that matches the project's conventions. Review it against the implementation.
 
 2. **API Documentation**
+
 ```
 Ask Copilot:
 "Generate OpenAPI spec for this API"
@@ -98,6 +104,7 @@ Ask Copilot:
 ```
 
 3. **User Documentation**
+
 ```
 "Write user guide for this feature"
 "Create troubleshooting guide"
@@ -108,12 +115,14 @@ Ask Copilot:
 ### Onboarding New Developers
 
 **Use Copilot to:**
+
 - Explain unfamiliar code
 - Generate example usage
 - Document complex logic
 - Answer architecture questions
 
 **Example:**
+
 ```
 "Explain how authentication works in this codebase"
 "Show me how to add a new API endpoint"
@@ -123,6 +132,7 @@ Ask Copilot:
 ### Code Standards Enforcement
 
 **Copilot Chat prompts:**
+
 ```
 "Does this follow our coding standards?"
 "Refactor to match the project style"
@@ -132,6 +142,7 @@ Ask Copilot:
 ### Knowledge Sharing
 
 **Documentation Generation:**
+
 ```
 "Generate architecture diagram description"
 "Create decision record for this change"
@@ -140,11 +151,12 @@ Ask Copilot:
 
 ## 🔄 CI/CD Integration
 
-While Copilot doesn't directly integrate with CI/CD, it can help:
+Copilot can help draft CI/CD configuration, and GitHub Agentic Workflows can run tasks written in Markdown as GitHub Actions workflows. Availability depends on repository eligibility, plan, and organization policy. Review workflow permissions, triggers, and secret access, and test changes in a non-production branch. See the [GitHub Agentic Workflows documentation](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows).
 
 ### Generate CI/CD Configurations
 
 **Prompt:**
+
 ```yaml
 # Generate GitHub Actions workflow for:
 # - Run tests on push to main
@@ -157,6 +169,7 @@ While Copilot doesn't directly integrate with CI/CD, it can help:
 ### Generate Test Scripts
 
 **Prompt:**
+
 ```bash
 # Bash script to run all tests
 # - Install dependencies
@@ -188,6 +201,10 @@ While Copilot doesn't directly integrate with CI/CD, it can help:
 
 ## 🎯 Workflow Examples
 
+Slash commands are specific to the active chat client and harness. Type `/` in the chat input to discover available commands, or describe the task in plain language.
+
+## 🎯 Workflow Examples
+
 ### Feature Development Workflow
 
 ```
@@ -198,7 +215,7 @@ While Copilot doesn't directly integrate with CI/CD, it can help:
    └─> Generate interface/class structure
 
 3. Write Tests
-   └─> Use /tests command
+   └─> Ask Chat or an agent to propose tests, then run and review the test results
 
 4. Implement Features
    └─> Use inline suggestions
@@ -207,7 +224,7 @@ While Copilot doesn't directly integrate with CI/CD, it can help:
    └─> Use inline chat for improvements
 
 6. Document
-   └─> Use /doc for documentation
+   └─> Ask Chat or an agent to draft documentation and review it against the code
 
 7. Review
    └─> Use Copilot for self-review
@@ -288,4 +305,4 @@ While Copilot doesn't directly integrate with CI/CD, it can help:
 
 **Integrate GitHub Copilot into your workflow for maximum productivity!**
 
-*These workflows are guidelines. Adapt them to your team's specific needs and processes.*
+_These workflows are guidelines. Adapt them to your team's specific needs and processes._

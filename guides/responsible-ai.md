@@ -40,13 +40,14 @@ GitHub Copilot is a powerful tool that can significantly enhance developer produ
 
 ### How Copilot Generates Code
 
-**Training Data:**
-- Trained on publicly available code from GitHub
-- Billions of lines of code across many languages
-- Learns patterns, idioms, and common solutions
-- No access to private repositories (unless explicitly authorized)
+**Training Data and Interaction Data:**
+
+- GitHub describes training its models using publicly available code and other data; this does not mean that Copilot can only use public information as context during a session.
+- Under GitHub's current policy, interactions on eligible individual plans may be used to train or improve models unless disabled in personal settings. Copilot Business and Enterprise customer data are not used to train models without customer authorization. Check the current [Copilot policies](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies) and [privacy information](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- Data handling for a feature or connected tool is not determined by the model's training data alone. Third-party models, agents, and tools may have separate data terms; check their provider policies before sharing sensitive material.
 
 **Generation Process:**
+
 1. Analyzes your current context
 2. Considers file type, language, and nearby code
 3. Generates suggestions based on patterns learned
@@ -55,34 +56,24 @@ GitHub Copilot is a powerful tool that can significantly enhance developer produ
 
 ### What Copilot Knows and Doesn't Know
 
-**Copilot Can:**
-- ✅ Generate syntactically correct code
-- ✅ Suggest common patterns and algorithms
-- ✅ Complete repetitive code
-- ✅ Adapt to your coding style
-- ✅ Work with multiple languages
+Capabilities depend on the Copilot surface, editor, context, enabled tools, account, and organization policy. Depending on the workflow, Copilot may use files you provide, search or read accessible workspace content, run commands, or call configured tools and services. It does not automatically follow that every possible source is accessed or used to train a model. Review the context and tool actions for each task.
 
-**Copilot Cannot:**
-- ❌ Understand your business logic fully
-- ❌ Guarantee bug-free code
-- ❌ Ensure security best practices
-- ❌ Verify license compatibility
-- ❌ Access your production systems
-- ❌ Make ethical decisions
+Copilot does not guarantee correct, secure, complete, or license-compatible output. People remain responsible for reviewing and validating suggestions against project requirements and applicable policies.
 
 ### Limitations to Understand
 
-1. **Context Window**: Limited to ~8000 tokens
-2. **No Real-time Knowledge**: Trained on past data, not current
-3. **Pattern Recognition**: May suggest outdated or insecure patterns
-4. **No Testing**: Doesn't validate code actually works
-5. **No Business Logic**: Doesn't understand your specific requirements
+1. **Context Varies**: Available context and limits depend on the surface, selected model, plan, and policy. Attach the files and details that matter for a chat request.
+2. **Information Can Be Out of Date**: Some clients can use web search or connected tools when available and enabled, but time-sensitive output still needs to be checked against current authoritative sources.
+3. **Pattern Recognition**: Copilot may suggest outdated, insecure, or unsuitable patterns.
+4. **Testing Is Not Guaranteed**: Agent workflows can run tests when tools and permissions allow, but generated code or a completion summary does not prove tests ran or passed. Inspect actual output and verify the behavior.
+5. **Business Context Is Yours to Verify**: Copilot may not understand your requirements, constraints, or domain-specific rules. Provide the relevant context and review the result.
 
 ## Code Review and Validation
 
 ### Always Review Generated Code
 
 **Why Review?**
+
 - Catch bugs and logic errors
 - Ensure security best practices
 - Verify business logic
@@ -164,6 +155,7 @@ GitHub Copilot is a powerful tool that can significantly enhance developer produ
 ### Example Review Process
 
 **Generated Code:**
+
 ```python
 def get_user(user_id):
     conn = sqlite3.connect('database.db')
@@ -174,6 +166,7 @@ def get_user(user_id):
 ```
 
 **Issues Identified:**
+
 1. ❌ SQL injection vulnerability
 2. ❌ No error handling
 3. ❌ Connection not closed
@@ -181,44 +174,49 @@ def get_user(user_id):
 5. ❌ Returns raw tuple instead of object
 
 **Corrected Version:**
+
 ```python
+from contextlib import closing
+import logging
+import sqlite3
+from typing import Any, Dict, Optional
+
+logger = logging.getLogger(__name__)
+
+
+class DatabaseError(Exception):
+   """Raised when a database operation fails."""
+
+
 def get_user(user_id: int) -> Optional[Dict[str, Any]]:
-    """
-    Retrieve user from database by ID.
-    
-    Args:
-        user_id: Integer user ID
-        
-    Returns:
-        Dictionary with user data or None if not found
-        
-    Raises:
-        ValueError: If user_id is invalid
-        DatabaseError: If database operation fails
-    """
-    if not isinstance(user_id, int) or user_id <= 0:
-        raise ValueError("user_id must be a positive integer")
-    
-    try:
-        conn = sqlite3.connect('database.db')
-        conn.row_factory = sqlite3.Row
-        cursor = conn.cursor()
-        
-        # Use parameterized query to prevent SQL injection
-        cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
-        row = cursor.fetchone()
-        
-        if row:
-            return dict(row)
-        return None
-        
-    except sqlite3.Error as e:
-        logger.error(f"Database error retrieving user {user_id}: {e}")
-        raise DatabaseError(f"Failed to retrieve user") from e
-        
-    finally:
-        if conn:
-            conn.close()
+   """
+   Retrieve user from database by ID.
+
+   Args:
+      user_id: Integer user ID
+
+   Returns:
+      Dictionary with user data or None if not found
+
+   Raises:
+      ValueError: If user_id is invalid
+      DatabaseError: If database operation fails
+   """
+   if isinstance(user_id, bool) or not isinstance(user_id, int) or user_id <= 0:
+      raise ValueError("user_id must be a positive integer")
+
+   try:
+      with closing(sqlite3.connect("database.db")) as connection:
+         with connection:
+            connection.row_factory = sqlite3.Row
+            row = connection.execute(
+               "SELECT * FROM users WHERE id = ?", (user_id,)
+            ).fetchone()
+   except sqlite3.Error as error:
+      logger.exception("Database error retrieving user")
+      raise DatabaseError("Failed to retrieve user") from error
+
+   return dict(row) if row is not None else None
 ```
 
 ## Security Considerations
@@ -228,6 +226,7 @@ def get_user(user_id: int) -> Optional[Dict[str, Any]]:
 #### 1. Injection Attacks
 
 **SQL Injection:**
+
 ```python
 # ❌ Vulnerable
 query = f"SELECT * FROM users WHERE name = '{user_input}'"
@@ -238,6 +237,7 @@ cursor.execute(query, (user_input,))
 ```
 
 **Command Injection:**
+
 ```python
 # ❌ Vulnerable
 os.system(f"ping {user_input}")
@@ -249,18 +249,19 @@ subprocess.run(["ping", "-c", "4", user_input], check=True)
 #### 2. Authentication and Authorization
 
 **Always verify:**
+
 ```javascript
 // ❌ Missing authentication
-app.get('/api/users/:id', async (req, res) => {
+app.get("/api/users/:id", async (req, res) => {
   const user = await db.getUser(req.params.id);
   res.json(user);
 });
 
 // ✅ With authentication and authorization
-app.get('/api/users/:id', authenticate, authorize, async (req, res) => {
+app.get("/api/users/:id", authenticate, authorize, async (req, res) => {
   // Verify user can access this resource
   if (req.user.id !== parseInt(req.params.id) && !req.user.isAdmin) {
-    return res.status(403).json({ error: 'Forbidden' });
+    return res.status(403).json({ error: "Forbidden" });
   }
   const user = await db.getUser(req.params.id);
   res.json(sanitizeUser(user));
@@ -270,19 +271,20 @@ app.get('/api/users/:id', authenticate, authorize, async (req, res) => {
 #### 3. Sensitive Data Exposure
 
 **Check for:**
+
 ```typescript
 // ❌ Exposing sensitive data
 return {
   user: userData,
-  password: userData.password,  // Never expose
-  ssn: userData.ssn              // Never expose
+  password: userData.password, // Never expose
+  ssn: userData.ssn, // Never expose
 };
 
 // ✅ Sanitized response
 return {
   id: userData.id,
   username: userData.username,
-  email: userData.email
+  email: userData.email,
   // Sensitive fields omitted
 };
 ```
@@ -290,6 +292,7 @@ return {
 #### 4. Cryptography
 
 **Use secure practices:**
+
 ```python
 # ❌ Weak encryption
 password = base64.encode(user_password)
@@ -304,6 +307,7 @@ password_hash = bcrypt.hashpw(user_password.encode(), bcrypt.gensalt())
 **Always test generated code for:**
 
 1. **Input Validation**
+
 ```python
 # Test with:
 # - Null/None values
@@ -315,6 +319,7 @@ password_hash = bcrypt.hashpw(user_password.encode(), bcrypt.gensalt())
 ```
 
 2. **Authentication Bypass**
+
 ```javascript
 // Test with:
 // - No authentication token
@@ -324,6 +329,7 @@ password_hash = bcrypt.hashpw(user_password.encode(), bcrypt.gensalt())
 ```
 
 3. **Rate Limiting**
+
 ```javascript
 // Verify:
 // - Rate limits are enforced
@@ -352,6 +358,7 @@ semgrep --config=auto      # Multi-language
 ### Understanding Copyright in AI-Generated Code
 
 **Key Points:**
+
 - Copilot is trained on public code with various licenses
 - Suggestions may match existing code
 - You are responsible for license compliance
@@ -360,29 +367,23 @@ semgrep --config=auto      # Multi-language
 ### Detecting Code Matches
 
 **GitHub Settings:**
+**GitHub Settings:**
 
-```
-Settings > Copilot > Suggestions matching public code
+The current personal-account setting offers **Allow** or **Block** for suggestions matching public code. Organization-managed seats may inherit an organization or enterprise policy. In most Copilot products, Block checks a suggestion with surrounding code for a public-code match; products that do not support Block may show match details instead. Check the current [policy documentation](https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies) for your account and product.
 
-Options:
-- Allow: Show all suggestions
-- Block: Filter out suggestions matching public code
-- Notify: Show suggestions but flag matches
-```
-
-**Recommendation:** Enable "Block" or "Notify" for safety.
+**Recommendation:** Follow your organization's policy. When Copilot displays a public-code match, review the referenced repository and applicable license. Blocking is not proof that no similar code exists, and matching controls do not establish originality or license compliance.
 
 ### License Compatibility
 
 **Common Licenses:**
 
-| License | Commercial Use | Modifications | Distribution | Link Back |
-|---------|---------------|---------------|--------------|-----------|
-| MIT | ✅ | ✅ | ✅ | ❌ |
-| Apache 2.0 | ✅ | ✅ | ✅ | ✅ |
-| GPL 3.0 | ⚠️ | ✅ | ✅ | ✅ |
-| LGPL | ⚠️ | ✅ | ✅ | ⚠️ |
-| BSD | ✅ | ✅ | ✅ | ❌ |
+| License    | Commercial Use | Modifications | Distribution | Link Back |
+| ---------- | -------------- | ------------- | ------------ | --------- |
+| MIT        | ✅             | ✅            | ✅           | ❌        |
+| Apache 2.0 | ✅             | ✅            | ✅           | ✅        |
+| GPL 3.0    | ⚠️             | ✅            | ✅           | ✅        |
+| LGPL       | ⚠️             | ✅            | ✅           | ⚠️        |
+| BSD        | ✅             | ✅            | ✅           | ❌        |
 
 ⚠️ = Requires your code to use same license (copyleft)
 
@@ -394,10 +395,10 @@ Options:
    - Search for similar code online
 
 2. **Document Sources**
+
    ```python
    # Code generated with GitHub Copilot assistance
-   # Verified to be original implementation
-   # Date: 2024-01-15
+   # Review any displayed public-code matches and applicable licenses
    ```
 
 3. **Understand Your Project License**
@@ -412,34 +413,25 @@ Options:
 
 ## Privacy and Data Protection
 
-### What Data Does Copilot Access?
+### What Data and Tools May Be Involved?
 
-**During Code Generation:**
-- Current file content
-- Open files in editor
-- File path and name
-- Cursor position
-- Recent edits
+Context and access depend on the product, editor, workflow, and permissions. Inline suggestions use editing context; chat may use files or other context you attach; agent workflows may search and read accessible files, run commands, or call configured tools and services. A file being closed or outside the workspace is not, by itself, a security boundary. Content exclusion is a guardrail with product-specific support and limitations, not a replacement for operating-system permissions or least-privilege access.
 
-**What Copilot Does NOT Access:**
-- Closed files in workspace
-- Files outside workspace
-- Environment variables (unless in open files)
-- Network requests
-- Database contents
-- Production data
+Do not provide secrets, credentials, or sensitive personal or customer data in prompts or files supplied as context. Review requested tool actions and results. Possible access does not mean every file is automatically collected or used for training; check your account and organization policies for data handling.
 
 ### Protecting Sensitive Information
 
 #### 1. Never Include Secrets in Prompts
 
 **❌ Bad:**
+
 ```python
 # API key: sk_live_abc123xyz
 # Connect to database at postgres://user:pass123@prod.db.com
 ```
 
 **✅ Good:**
+
 ```python
 # API key from environment variable
 # Connect to database using config from settings
@@ -471,6 +463,7 @@ DB_PASSWORD = os.environ.get('DB_PASSWORD')
 #### 4. Be Careful with PII
 
 **Personal Identifiable Information:**
+
 - Names
 - Email addresses
 - Phone numbers
@@ -485,16 +478,17 @@ DB_PASSWORD = os.environ.get('DB_PASSWORD')
 **For Teams:**
 
 1. **Configure Copilot for Business**
-   - Control data retention
-   - Disable telemetry if needed
-   - Set organization policies
+1. **Review current organization policies**
+   - Check the plan's data-protection terms and organization or enterprise policies
+   - Review editor, extension, and Copilot telemetry controls separately
+   - Confirm which tools, repositories, and connected services are approved
 
-2. **Code Review Process**
+1. **Code Review Process**
    - Multiple reviewers
    - Security team review
    - Compliance checks
 
-3. **Training**
+1. **Training**
    - Educate developers
    - Share best practices
    - Regular security training
@@ -504,6 +498,7 @@ DB_PASSWORD = os.environ.get('DB_PASSWORD')
 ### Understanding AI Bias
 
 **Where Bias Comes From:**
+
 - Training data (public GitHub code)
 - Historical coding patterns
 - Community practices
@@ -514,6 +509,7 @@ DB_PASSWORD = os.environ.get('DB_PASSWORD')
 #### 1. Language and Terminology
 
 **Inclusive naming:**
+
 ```python
 # ⚠️ Consider alternatives
 master/slave -> primary/replica
@@ -523,6 +519,7 @@ whitelist/blacklist -> allowlist/denylist
 #### 2. Accessibility
 
 **Ensure generated code is accessible:**
+
 ```javascript
 // ✅ Verify Copilot suggestions include:
 // - ARIA labels
@@ -534,6 +531,7 @@ whitelist/blacklist -> allowlist/denylist
 #### 3. Internationalization
 
 **Check for assumptions:**
+
 ```python
 # ⚠️ Assumes US format
 def format_date(date):
@@ -671,28 +669,33 @@ Security considerations:
 # GitHub Copilot Usage Policy
 
 ## Approval Process
+
 - [ ] All developers complete training
 - [ ] Understand security requirements
 - [ ] Sign acceptable use agreement
 
 ## Required Practices
+
 - [ ] Enable public code filtering
 - [ ] Review all generated code
 - [ ] Run security scans
 - [ ] Document AI assistance
 
 ## Prohibited Practices
+
 - [ ] No secrets in prompts
 - [ ] No production data in examples
 - [ ] No blind copy-paste
 - [ ] No skipping code review
 
 ## Review Requirements
+
 - [ ] Peer review mandatory
 - [ ] Security review for sensitive code
 - [ ] Compliance review for regulated code
 
 ## Incident Response
+
 - [ ] Report security issues immediately
 - [ ] Document and fix problems
 - [ ] Update policies based on learnings
@@ -777,4 +780,4 @@ Using GitHub Copilot responsibly means:
 
 **Use Copilot wisely, develop responsibly!**
 
-*For questions or concerns about responsible AI use, consult your security team, legal department, or ethics committee.*
+_For questions or concerns about responsible AI use, consult your security team, legal department, or ethics committee._

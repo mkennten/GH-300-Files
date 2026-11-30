@@ -24,11 +24,13 @@ Prompt engineering is the practice of crafting effective instructions (prompts) 
 ### Why It Matters
 
 **Poor Prompt:**
+
 ```python
 # function for user
 ```
 
 **Good Prompt:**
+
 ```python
 # Function to validate user credentials
 # Parameters: username (str), password (str)
@@ -41,6 +43,7 @@ Prompt engineering is the practice of crafting effective instructions (prompts) 
 ### The Prompt Engineering Mindset
 
 Think of Copilot as a highly skilled but literal-minded assistant:
+
 - **Be explicit**: State exactly what you want
 - **Provide context**: Share relevant information
 - **Show examples**: Demonstrate expected patterns
@@ -51,11 +54,13 @@ Think of Copilot as a highly skilled but literal-minded assistant:
 ### 1. Clarity Over Brevity
 
 **❌ Too Brief:**
+
 ```javascript
 // get data
 ```
 
 **✅ Clear:**
+
 ```javascript
 // Fetch user data from REST API
 // GET request to /api/users/{id}
@@ -65,11 +70,13 @@ Think of Copilot as a highly skilled but literal-minded assistant:
 ### 2. Specificity Drives Quality
 
 **❌ Vague:**
+
 ```python
 # process the list
 ```
 
 **✅ Specific:**
+
 ```python
 # Filter list to remove null values
 # Sort remaining items by timestamp descending
@@ -79,11 +86,13 @@ Think of Copilot as a highly skilled but literal-minded assistant:
 ### 3. Context is King
 
 **❌ No Context:**
+
 ```typescript
 // validate input
 ```
 
 **✅ With Context:**
+
 ```typescript
 interface LoginForm {
   email: string;
@@ -98,11 +107,13 @@ interface LoginForm {
 ### 4. Examples Enhance Understanding
 
 **❌ Without Examples:**
+
 ```java
 // format currency
 ```
 
 **✅ With Examples:**
+
 ```java
 // Format number as currency
 // Examples: 1234.56 -> "$1,234.56"
@@ -119,8 +130,9 @@ interface LoginForm {
 ```
 
 **Example:**
+
 ```python
-# [Action: Create] [What: function to parse CSV] 
+# [Action: Create] [What: function to parse CSV]
 # [How: using pandas library]
 # [Constraints: handle missing values, return DataFrame]
 ```
@@ -137,6 +149,7 @@ interface LoginForm {
 ```
 
 **Example:**
+
 ```typescript
 // Function: calculateShippingCost
 // Input: weight (number in kg), distance (number in km), expressShipping (boolean)
@@ -151,6 +164,7 @@ interface LoginForm {
 #### 1. Action Verbs
 
 Choose precise verbs:
+
 - **Create/Generate**: Build something new
 - **Transform/Convert**: Change format
 - **Validate/Check**: Verify conditions
@@ -162,6 +176,7 @@ Choose precise verbs:
 #### 2. Data Types
 
 Specify types explicitly:
+
 ```typescript
 // ✓ Good: userId: string
 // ✓ Good: count: integer
@@ -173,6 +188,7 @@ Specify types explicitly:
 #### 3. Constraints
 
 Include limitations:
+
 - Input ranges: "between 0 and 100"
 - Performance: "efficient for arrays up to 10,000 items"
 - Error handling: "throw Error if invalid"
@@ -183,6 +199,7 @@ Include limitations:
 ### Pattern 1: Function Generation
 
 **Template:**
+
 ```
 # Function to [ACTION] [WHAT]
 # Parameters: [NAME] ([TYPE], [DESCRIPTION])
@@ -191,6 +208,7 @@ Include limitations:
 ```
 
 **Example:**
+
 ```javascript
 // Function to calculate compound interest
 // Parameters: principal (number, initial amount),
@@ -204,6 +222,7 @@ Include limitations:
 ### Pattern 2: Class Design
 
 **Template:**
+
 ```
 # [ClassName] class for [PURPOSE]
 # Properties:
@@ -214,6 +233,7 @@ Include limitations:
 ```
 
 **Example:**
+
 ```python
 # ShoppingCart class for e-commerce application
 # Properties:
@@ -231,6 +251,7 @@ Include limitations:
 ### Pattern 3: Algorithm Implementation
 
 **Template:**
+
 ```
 # Implement [ALGORITHM NAME] for [PURPOSE]
 # Input: [SPECIFICATION]
@@ -241,6 +262,7 @@ Include limitations:
 ```
 
 **Example:**
+
 ```java
 // Implement binary search algorithm for sorted integer array
 // Input: sorted int[] array and int target value
@@ -254,6 +276,7 @@ Include limitations:
 ### Pattern 4: API Integration
 
 **Template:**
+
 ```
 # [HTTP METHOD] request to [ENDPOINT]
 # Purpose: [WHAT IT DOES]
@@ -263,13 +286,14 @@ Include limitations:
 ```
 
 **Example:**
+
 ```typescript
 // POST request to /api/v1/users endpoint
 // Purpose: Create new user account
-// Request: 
+// Request:
 //   Headers: Content-Type: application/json, Authorization: Bearer token
 //   Body: { email, password, name }
-// Response: 
+// Response:
 //   Success (201): { id, email, name, createdAt }
 //   Error (400): { error, message, validationErrors }
 // Error Handling: Retry on network errors, validate input before sending
@@ -278,6 +302,7 @@ Include limitations:
 ### Pattern 5: Test-Driven Development
 
 **Template:**
+
 ```
 # Test cases for [FUNCTION/CLASS]
 # Test 1: [SCENARIO] - Expected: [RESULT]
@@ -287,6 +312,7 @@ Include limitations:
 ```
 
 **Example:**
+
 ```python
 # Test cases for email_validator function
 # Test 1: valid email "user@example.com" - Expected: True
@@ -300,6 +326,7 @@ Include limitations:
 ### Pattern 6: Code Transformation
 
 **Template:**
+
 ```
 # Transform this [OLD APPROACH] to [NEW APPROACH]
 # Requirements: [WHAT TO MAINTAIN]
@@ -308,6 +335,7 @@ Include limitations:
 ```
 
 **Example:**
+
 ```javascript
 // Transform this callback-based function to async/await
 // Requirements: Maintain error handling and return values
@@ -328,21 +356,23 @@ function fetchData(url, callback) {
 
 ### What is Context?
 
-Context is all the information Copilot considers when generating suggestions:
-- Current file content
-- Open files in editor
-- Cursor position
-- File type and language
-- Comments and code structure
+Context depends on the Copilot surface and workflow:
+
+- **Inline suggestions** use the current editing context and can draw on open files.
+- **Chat** uses your prompt and the files, code, or other context you attach or select. An open editor tab is not a guarantee that its full contents are attached to a chat request.
+- **Agents** can search and read accessible workspace content or use tools when permitted. A workspace search can find relevant files without attaching the entire repository to the model.
+
+For Chat in VS Code, type `#` to discover context items or use Add Context to attach relevant files, folders, symbols, and other supported items. See the [VS Code context guide](https://code.visualstudio.com/docs/chat/copilot-chat-context).
 
 ### Optimizing Context
 
 #### 1. File Organization
 
 **✅ Good Structure:**
+
 ```typescript
 // Top: Imports and types
-import { User } from './types';
+import { User } from "./types";
 
 // Middle: Interfaces and types for this file
 interface ValidationResult {
@@ -357,19 +387,19 @@ interface ValidationResult {
 
 #### 2. Related Files
 
-Keep related files open:
-```
-Open files:
-- user.types.ts (interface definitions)
-- user.service.ts (service implementation)
-- user.validator.ts (currently editing)
+Attach related files when using Chat:
 
-// Copilot can now reference User interface from user.types.ts
 ```
+#src/user.types.ts #src/user.service.ts #src/user.validator.ts
+Explain how user.validator.ts uses the User interface and service.
+```
+
+Opening related files can help inline suggestions, but it does not automatically add every open file to Chat. To search the workspace, use `#codebase`; this requests a search and does not attach the entire repository.
 
 #### 3. Code Proximity
 
 Place related code nearby:
+
 ```python
 class User:
     def __init__(self, name, email):
@@ -384,11 +414,12 @@ class User:
 #### 4. Progressive Disclosure
 
 Build context incrementally:
+
 ```javascript
 // Step 1: Define data structure
 const API_CONFIG = {
-  baseURL: 'https://api.example.com',
-  timeout: 5000
+  baseURL: "https://api.example.com",
+  timeout: 5000,
 };
 
 // Step 2: Reference in prompt
@@ -401,6 +432,7 @@ const API_CONFIG = {
 Avoid confusing Copilot:
 
 **❌ Bad:**
+
 ```python
 # Random unrelated code
 user_data = None
@@ -412,6 +444,7 @@ weather = []
 ```
 
 **✅ Good:**
+
 ```python
 # Database configuration
 DB_HOST = 'localhost'
@@ -426,6 +459,7 @@ DB_NAME = 'myapp'
 ### Python
 
 **Best Practices:**
+
 ```python
 # Always include type hints in Python 3.6+
 # Follow PEP 8 style guidelines
@@ -439,9 +473,10 @@ DB_NAME = 'myapp'
 ```
 
 **Framework-Specific (Django):**
+
 ```python
 # Django model for blog post
-# Fields: title (max 200 chars), content (text), 
+# Fields: title (max 200 chars), content (text),
 #         author (ForeignKey to User), created_at, updated_at
 # Include Meta class with ordering and indexes
 # Add __str__ method returning title
@@ -450,6 +485,7 @@ DB_NAME = 'myapp'
 ### JavaScript/TypeScript
 
 **Best Practices:**
+
 ```typescript
 // Use TypeScript for better suggestions
 // Prefer async/await over .then()
@@ -469,6 +505,7 @@ interface ApiResponse<T> {
 ```
 
 **React-Specific:**
+
 ```typescript
 // React functional component with TypeScript
 // Props: user (User type), onUpdate (callback)
@@ -480,6 +517,7 @@ interface ApiResponse<T> {
 ### Java
 
 **Best Practices:**
+
 ```java
 // Follow Java naming conventions
 // Use appropriate access modifiers
@@ -497,6 +535,7 @@ public class UserService {
 ```
 
 **Spring Boot Specific:**
+
 ```java
 // Spring Boot REST controller for Product
 // Endpoints: GET /api/products, POST /api/products
@@ -508,6 +547,7 @@ public class UserService {
 ### C#
 
 **Best Practices:**
+
 ```csharp
 // Follow C# naming conventions (PascalCase for public)
 // Use async/await pattern
@@ -569,11 +609,13 @@ Specify what to avoid or include:
 Start broad, then add details:
 
 **Iteration 1:**
+
 ```python
 # Function to process payment
 ```
 
 **Iteration 2:**
+
 ```python
 # Function to process credit card payment
 # Parameters: card_number, amount, currency
@@ -581,9 +623,10 @@ Start broad, then add details:
 ```
 
 **Iteration 3:**
+
 ```python
 # Function to process credit card payment
-# Parameters: 
+# Parameters:
 #   card_number: str (16 digits)
 #   amount: Decimal (positive, 2 decimal places)
 #   currency: str (ISO 4217 code)
@@ -614,13 +657,13 @@ Show the pattern to follow:
 
 ```typescript
 // Existing pattern for GET endpoint:
-router.get('/users', async (req, res) => {
+router.get("/users", async (req, res) => {
   try {
     const users = await userService.getAll();
-    res.json({ data: users, status: 'success' });
+    res.json({ data: users, status: "success" });
   } catch (error) {
-    logger.error('Failed to fetch users:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    logger.error("Failed to fetch users:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -633,11 +676,13 @@ router.get('/users', async (req, res) => {
 ### Pitfall 1: Ambiguous Requirements
 
 **Problem:**
+
 ```javascript
 // create user thing
 ```
 
 **Solution:**
+
 ```javascript
 // Create User class with properties: id, username, email, createdAt
 // Methods: validate() to check email format, toJSON() for serialization
@@ -647,11 +692,13 @@ router.get('/users', async (req, res) => {
 ### Pitfall 2: Missing Error Handling
 
 **Problem:**
+
 ```python
 # fetch data from API
 ```
 
 **Solution:**
+
 ```python
 # Fetch data from API with comprehensive error handling
 # Handle: network errors (retry 3 times), 404 (return None),
@@ -662,11 +709,13 @@ router.get('/users', async (req, res) => {
 ### Pitfall 3: Ignoring Edge Cases
 
 **Problem:**
+
 ```java
 // sort array
 ```
 
 **Solution:**
+
 ```java
 // Sort integer array in ascending order
 // Handle edge cases: null array (throw IllegalArgumentException),
@@ -678,11 +727,13 @@ router.get('/users', async (req, res) => {
 ### Pitfall 4: Insufficient Context
 
 **Problem:**
+
 ```typescript
 // add validation
 ```
 
 **Solution:**
+
 ```typescript
 interface UserForm {
   email: string;
@@ -700,6 +751,7 @@ interface UserForm {
 ### Pitfall 5: Overcomplicating
 
 **Problem:**
+
 ```python
 # Create polymorphic factory with dependency injection
 # using abstract factory pattern and strategy pattern
@@ -707,6 +759,7 @@ interface UserForm {
 ```
 
 **Solution:**
+
 ```python
 # Create factory class to instantiate different User types
 # Types: AdminUser, RegularUser, GuestUser
@@ -723,7 +776,7 @@ interface UserForm {
 ```typescript
 // Express POST endpoint: /api/register
 // Request body: { email, password, firstName, lastName }
-// 
+//
 // Process:
 // 1. Validate input (email format, password strength)
 // 2. Check if email already exists in database
@@ -747,9 +800,9 @@ interface UserForm {
 
 ```python
 # Data processing pipeline for sales data
-# 
+#
 # Input: CSV file with columns: date, product, quantity, price, region
-# 
+#
 # Steps:
 # 1. Read CSV using pandas
 # 2. Clean data:
@@ -882,25 +935,31 @@ Before submitting a prompt:
 ### Iteration Example
 
 **Try 1:**
+
 ```python
 # sort list
 ```
+
 Result: Basic sort
 
 **Try 2:**
+
 ```python
 # sort list of dictionaries by age field
 ```
+
 Result: Better, but no error handling
 
 **Try 3:**
+
 ```python
 # Sort list of user dictionaries by age field (ascending)
 # Handle missing age field (push to end)
 # Handle non-numeric age values (skip them)
 # Return new sorted list, don't modify original
 ```
-Result: Production-ready solution!
+
+Result: A more specific prompt produced a more complete proposal. Review the code, check it against requirements, and run the relevant tests before considering it for production.
 
 ## Next Steps
 
@@ -928,4 +987,4 @@ Result: Production-ready solution!
 
 **Master prompt engineering to unlock GitHub Copilot's full potential!**
 
-*The better your prompts, the better your code. Practice makes perfect.*
+_The better your prompts, the better your code. Practice makes perfect._
