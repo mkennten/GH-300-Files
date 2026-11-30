@@ -9,8 +9,7 @@ This repository is organized to provide easy access to various resources:
 - **Cheat Sheets** - Quick reference guides for GitHub Copilot features and commands
 - **Templates** - Ready-to-use prompt templates and code generation patterns
 - **Guides** - Comprehensive guides on prompt engineering, responsible AI, and best practices
-- **Workflows** - Example workflows for integrating Copilot into your development process
-- **Workflows** - [Development workflow examples](workflows/README.md) for review, testing, documentation, and GitHub Actions-based agent workflows
+- **Workflows** - Example workflows for integrating Copilot into your development process (review, testing, documentation)
 
 ## 🗂️ Repository Structure
 
