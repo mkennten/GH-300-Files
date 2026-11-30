@@ -20,39 +20,33 @@ GitHub Copilot is available across multiple development environments, each offer
 
 ### Available Platforms
 
-| Platform | Type | Key Strengths |
-|----------|------|---------------|
-| VS Code | Desktop IDE | Full-featured, extensive extensions |
-| Visual Studio | Desktop IDE | Enterprise development, .NET focused |
-| JetBrains IDEs | Desktop IDEs | Language-specific optimizations |
-| Copilot CLI | Command Line | Terminal workflows, shell commands |
-| GitHub.com | Web | Code review, quick edits |
-| Neovim | Terminal Editor | Lightweight, keyboard-driven |
+| Platform       | Type            | Key Strengths                        |
+| -------------- | --------------- | ------------------------------------ |
+| VS Code        | Desktop IDE     | Full-featured, extensive extensions  |
+| Visual Studio  | Desktop IDE     | Enterprise development, .NET focused |
+| JetBrains IDEs | Desktop IDEs    | Language-specific optimizations      |
+| Copilot CLI    | Command Line    | Terminal workflows, shell commands   |
+| GitHub.com     | Web             | Code review, quick edits             |
+| Neovim         | Terminal Editor | Lightweight, keyboard-driven         |
 
 ## Visual Studio Code
 
 ### Installation
 
-```bash
-# Install VS Code extensions
-1. Open VS Code
-2. Press Ctrl+Shift+X (Cmd+Shift+X)
-3. Search "GitHub Copilot"
-4. Install both:
-   - GitHub Copilot
-   - GitHub Copilot Chat
-```
+Select **Use AI Features** from the Copilot status-bar menu and sign in with the GitHub account that has Copilot access. VS Code installs the required extensions automatically. See the [current VS Code setup guide](https://code.visualstudio.com/docs/setup/copilot).
 
 ### Key Features
 
 #### 1. Inline Suggestions
 
 **How it works:**
+
 - Type code naturally
 - Ghost text appears automatically
 - Press Tab to accept
 
 **Example:**
+
 ```javascript
 // Type this comment and press Enter:
 // Function to validate email address
@@ -62,37 +56,32 @@ GitHub Copilot is available across multiple development environments, each offer
 
 #### 2. Copilot Chat Panel
 
-**Open:** `Ctrl+Shift+I` (Windows/Linux) or `Cmd+Shift+I` (Mac)
+**Open:** `Ctrl+Alt+I` is the documented default for the Chat view on Windows/Linux. `Ctrl+I` opens Inline Chat in the editor. Shortcuts vary by OS, version, and keybinding profile; check Keyboard Shortcuts for your active bindings.
 
 **Capabilities:**
+
 ```typescript
 // Ask questions about code
-"How does this async function work?"
+"How does this async function work?";
 
 // Get suggestions
-"How can I optimize this loop?"
+"How can I optimize this loop?";
 
 // Generate code
-"Create a React component for user profile"
+"Create a React component for user profile";
 
 // Debug issues
-"Why is this returning undefined?"
+"Why is this returning undefined?";
 ```
 
-**Slash Commands:**
-```
-/explain - Explain selected code
-/fix - Suggest bug fixes
-/tests - Generate unit tests
-/help - Get help with Copilot
-/clear - Clear chat history
-```
+Slash commands depend on the selected chat harness and installed extensions. In the Copilot harness, type `/` in the Chat input to see the commands and skills available in that session. Treat command names from another editor or older guide as examples, not guarantees.
 
 #### 3. Inline Chat
 
 **Open:** `Ctrl+I` (Windows/Linux) or `Cmd+I` (Mac)
 
 **Quick edits without leaving code:**
+
 ```javascript
 // Place cursor in function, press Ctrl+I
 // Type: "Add error handling"
@@ -101,65 +90,43 @@ GitHub Copilot is available across multiple development environments, each offer
 
 #### 4. Quick Actions
 
-**Right-click context menu:**
-- Explain This
-- Fix This
-- Generate Tests
-- Generate Docs
+Context-menu actions depend on the editor, selection, and installed extensions. Check the menu in your current editor or search the Command Palette for Copilot actions.
 
 #### 5. Command Palette Integration
 
 **Access:** `Ctrl+Shift+P` (Cmd+Shift+P)
 
-Common commands:
-```
-- GitHub Copilot: Enable/Disable
-- GitHub Copilot: Toggle Inline Suggestions
-- GitHub Copilot: Open Chat
-- GitHub Copilot: Generate Tests
-```
+Search the Command Palette for `Copilot` to discover actions available in your installed editor and extension version. For chat slash commands, type `/` in the active Chat input.
 
 ### VS Code Settings
 
 **Recommended configuration:**
 
-```json
+```jsonc
 {
-  // Enable Copilot
-  "github.copilot.enable": {
-    "*": true
-  },
-  
-  // Inline suggestions
-  "editor.inlineSuggest.enabled": true,
-  
-  // Auto completions
-  "github.copilot.editor.enableAutoCompletions": true,
-  
-  // Disable for specific file types
   "github.copilot.enable": {
     "*": true,
     "yaml": false,
-    "plaintext": false
+    "plaintext": false,
   },
-  
-  // Chat settings
-  "github.copilot.chat.localeOverride": "en"
+  "editor.inlineSuggest.enabled": true,
+  "github.copilot.editor.enableAutoCompletions": true,
+  "github.copilot.chat.localeOverride": "en",
 }
 ```
 
 ### Keyboard Shortcuts (VS Code)
 
-| Action | Windows/Linux | macOS |
-|--------|---------------|-------|
-| Accept suggestion | Tab | Tab |
-| Reject suggestion | Esc | Esc |
-| Next suggestion | Alt+] | Option+] |
-| Previous suggestion | Alt+[ | Option+[ |
-| Trigger suggestion | Alt+\ | Option+\ |
-| Open Chat | Ctrl+Shift+I | Cmd+Shift+I |
-| Inline Chat | Ctrl+I | Cmd+I |
-| Show alternatives | Ctrl+Enter | Ctrl+Enter |
+| Action              | Windows/Linux                                 | macOS                    |
+| ------------------- | --------------------------------------------- | ------------------------ |
+| Accept suggestion   | Tab                                           | Tab                      |
+| Reject suggestion   | Esc                                           | Esc                      |
+| Next suggestion     | Alt+]                                         | Option+]                 |
+| Previous suggestion | Alt+[                                         | Option+[                 |
+| Trigger suggestion  | Alt+\                                         | Option+\                 |
+| Open Chat view      | Ctrl+Alt+I (documented Windows/Linux default) | Check Keyboard Shortcuts |
+| Inline Chat         | Ctrl+I                                        | Cmd+I                    |
+| Show alternatives   | Check Keyboard Shortcuts                      | Check Keyboard Shortcuts |
 
 ### Best Use Cases
 
@@ -172,6 +139,7 @@ Common commands:
 ### Extensions Compatibility
 
 Works well with:
+
 - ESLint / Prettier
 - GitLens
 - Live Share
@@ -182,20 +150,14 @@ Works well with:
 
 ### Installation
 
-```
-1. Open Visual Studio 2022
-2. Extensions > Manage Extensions
-3. Search "GitHub Copilot"
-4. Download and install
-5. Restart Visual Studio
-6. Sign in: Tools > Options > GitHub > Copilot
-```
+Visual Studio 2022 version 17.10 or later includes Copilot as a built-in component. Sign in with a GitHub account that has Copilot access and use the Copilot status icon in the upper-right area to check its state. Setup differs in older versions; see Microsoft's [current installation and state guidance](https://learn.microsoft.com/en-us/visualstudio/ide/visual-studio-github-copilot-install-and-states).
 
 ### Key Features
 
 #### 1. Code Completions
 
 Similar to VS Code but optimized for:
+
 - C# development
 - .NET frameworks
 - ASP.NET Core
@@ -204,9 +166,10 @@ Similar to VS Code but optimized for:
 
 #### 2. Copilot Chat
 
-**Open:** `Alt+/` (keyboard shortcut)
+**Open:** Use the Copilot status icon or Chat menu. Keyboard bindings vary by Visual Studio version and keymap; check **Tools > Options > Environment > Keyboard**.
 
 **Features:**
+
 - Context-aware suggestions
 - Solution-wide understanding
 - Project template awareness
@@ -215,20 +178,21 @@ Similar to VS Code but optimized for:
 #### 3. IntelliCode Integration
 
 Combines with Visual Studio IntelliCode:
+
 - Enhanced completion ranking
 - Team completions
 - Whole-line completions
 
 ### Visual Studio Shortcuts
 
-| Action | Shortcut |
-|--------|----------|
-| Accept suggestion | Tab |
-| Next suggestion | Alt+. |
-| Previous suggestion | Alt+, |
-| Accept word | Ctrl+Right Arrow |
-| Open Chat | Alt+/ |
-| Inline suggestions | Alt+\ |
+| Action              | Shortcut                                                 |
+| ------------------- | -------------------------------------------------------- |
+| Accept suggestion   | Tab                                                      |
+| Next suggestion     | Alt+.                                                    |
+| Previous suggestion | Alt+,                                                    |
+| Accept word         | Ctrl+Right Arrow                                         |
+| Open Chat           | Use the Copilot status menu; verify in Keyboard settings |
+| Inline suggestions  | Alt+\                                                    |
 
 ### Best Use Cases
 
@@ -243,6 +207,7 @@ Combines with Visual Studio IntelliCode:
 **Access:** Tools > Options > GitHub Copilot
 
 **Settings:**
+
 ```
 - Enable/disable Copilot
 - Suggestion display options
@@ -283,6 +248,7 @@ Combines with Visual Studio IntelliCode:
 Each IDE provides optimized suggestions:
 
 **IntelliJ IDEA (Java):**
+
 ```java
 // Understands Spring Boot patterns
 // Suggests appropriate annotations
@@ -291,9 +257,11 @@ Each IDE provides optimized suggestions:
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
-    // Copilot suggests CRUD operations
+  // Copilot suggests CRUD operations
 }
 ```
+
+````
 
 **PyCharm (Python):**
 ```python
@@ -304,9 +272,10 @@ public class UserController {
 # Django model with relationships
 class BlogPost(models.Model):
     # Copilot suggests fields and Meta class
-```
+````
 
 **WebStorm (JavaScript):**
+
 ```typescript
 // React/Vue/Angular aware
 // Suggests framework-specific patterns
@@ -314,13 +283,14 @@ class BlogPost(models.Model):
 
 // React component with hooks
 const UserProfile: React.FC = () => {
-    // Copilot suggests component logic
+  // Copilot suggests component logic
 };
 ```
 
 #### 2. Code Completion
 
 **Inline suggestions:**
+
 - Appears as you type
 - Gray preview text
 - Tab to accept
@@ -331,6 +301,7 @@ const UserProfile: React.FC = () => {
 **Access:** Tools > Copilot > Open Chat
 
 **Features:**
+
 - Code explanation
 - Refactoring suggestions
 - Test generation
@@ -338,13 +309,15 @@ const UserProfile: React.FC = () => {
 
 ### JetBrains Shortcuts
 
-| Action | Windows/Linux | macOS |
-|--------|---------------|-------|
-| Accept suggestion | Tab | Tab |
-| Next suggestion | Alt+] | Option+] |
-| Previous suggestion | Alt+[ | Option+[ |
-| Show alternatives | Alt+\ | Option+\ |
-| Open Chat | Tools menu | Tools menu |
+Keybindings vary by IDE version and keymap. Check the IDE's Keymap settings for the current Copilot actions.
+
+| Action              | Windows/Linux    | macOS            |
+| ------------------- | ---------------- | ---------------- |
+| Accept suggestion   | Tab              | Tab              |
+| Next suggestion     | Alt+]            | Option+]         |
+| Previous suggestion | Alt+[            | Option+[         |
+| Show alternatives   | Check IDE Keymap | Check IDE Keymap |
+| Open Chat           | Tools menu       | Tools menu       |
 
 ### Best Use Cases
 
@@ -361,6 +334,7 @@ const UserProfile: React.FC = () => {
 **Access:** Settings > Tools > GitHub Copilot
 
 **Options:**
+
 ```
 - Enable/disable suggestions
 - Language-specific settings
@@ -372,83 +346,31 @@ const UserProfile: React.FC = () => {
 
 ### Installation
 
+The current Copilot CLI supports Linux, macOS, and Windows from PowerShell or WSL. It requires eligible Copilot access unless you configure an eligible alternative provider or account; organization policy may disable CLI access.
+
+On Windows, install with WinGet:
+
+```powershell
+winget install GitHub.Copilot
+```
+
+Or install with npm on supported platforms (Node.js 22 or later):
+
 ```bash
-# Install via npm
-npm install -g @githubnext/github-copilot-cli
-
-# Authenticate
-github-copilot-cli auth
-
-# Verify installation
-github-copilot-cli --version
+npm install -g @github/copilot
 ```
 
 ### Shell Integration
 
-#### Bash/Zsh Setup
+### Start an interactive session
 
-```bash
-# Add to ~/.bashrc or ~/.zshrc
-eval "$(github-copilot-cli alias -- "$0")"
+1. Change to a project directory whose files you trust.
+2. Run `copilot`. Confirm the directory only if you trust its contents; Copilot may read, modify, or execute files in and below it.
+3. If prompted to authenticate, enter `/login` and follow the sign-in flow.
+4. Ask a read-only question first, for example: `Summarize @README.md and list the test files. Do not edit files or run commands.`
+5. Review tool permission requests and their scope before approving them. An approval may apply beyond a single command, depending on the option you choose; avoid blanket approvals for ordinary use.
 
-# Creates these aliases:
-# ?? - Command suggestions
-# git? - Git command help
-# gh? - GitHub CLI help
-```
-
-#### PowerShell Setup
-
-```powershell
-# Add to $PROFILE
-github-copilot-cli alias -- pwsh | Out-String | Invoke-Expression
-```
-
-### Usage
-
-#### Command Suggestions
-
-```bash
-# Ask for command suggestions
-?? list all files modified in the last 24 hours
-
-# Copilot suggests:
-# find . -type f -mtime -1
-
-# Accept suggestion and it runs
-```
-
-#### Git Commands
-
-```bash
-# Get Git command help
-git? undo last commit but keep changes
-
-# Suggests:
-# git reset --soft HEAD~1
-```
-
-#### GitHub CLI
-
-```bash
-# GitHub CLI assistance
-gh? create pull request with title and body
-
-# Suggests:
-# gh pr create --title "Title" --body "Description"
-```
-
-### Interactive Mode
-
-```bash
-# Start interactive session
-github-copilot-cli
-
-# Ask questions interactively
-> How do I compress a directory?
-# Receives suggestion
-# Can execute or refine
-```
+You can ask the CLI to generate tests or perform other project tasks, but review its proposed changes and run the project's tests yourself. See GitHub's [current CLI usage guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview) and [permission guidance](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli).
 
 ### Best Use Cases
 
@@ -460,10 +382,10 @@ github-copilot-cli
 
 ### CLI Tips
 
-1. **Be specific**: "compress files over 1GB" vs "compress"
-2. **Ask for explanations**: Prefix with "explain: "
-3. **Chain commands**: Ask for complex multi-step operations
-4. **Review before execution**: Always check suggested commands
+1. **Be specific**: State the target, constraints, and expected result.
+2. **Ask for explanations**: Request a plain-language explanation before running an unfamiliar command.
+3. **Split complex tasks**: Handle multi-step operations in small, reviewable requests.
+4. **Review permissions**: Approve only the tools and scope needed; avoid blanket approval in an ordinary project directory.
 
 ## GitHub.com
 
@@ -486,12 +408,14 @@ GitHub Copilot is integrated into the GitHub web interface.
 #### 2. GitHub Copilot Chat
 
 **Access:** Click Copilot icon in:
+
 - File editor
 - Pull requests
 - Issues
 - Discussions
 
 **Capabilities:**
+
 ```
 - Explain code in PR
 - Suggest fixes for issues
@@ -503,6 +427,7 @@ GitHub Copilot is integrated into the GitHub web interface.
 #### 3. Quick File Editing
 
 **Usage:**
+
 1. Navigate to file on GitHub
 2. Click Edit button (pencil icon)
 3. Make changes with Copilot assistance
@@ -510,10 +435,9 @@ GitHub Copilot is integrated into the GitHub web interface.
 
 #### 4. Codespaces Integration
 
-**Full Copilot support in GitHub Codespaces:**
-- VS Code in browser
-- All VS Code Copilot features
-- Cloud-based development
+**Copilot in GitHub Codespaces:**
+
+Codespaces provides a VS Code-based cloud development environment, but do not assume every Copilot feature is available in every Codespaces setup. Availability can vary with the editor client and version, plan, extensions, and organization policy. Check the [official IDE feature matrix](https://docs.github.com/en/copilot/reference/copilot-feature-matrix) and current editor guidance; the matrix is in preview and its version entries may lag current releases.
 
 ### Best Use Cases
 
@@ -544,6 +468,7 @@ Plug 'github/copilot.vim'
 ### Configuration
 
 **Lua (init.lua):**
+
 ```lua
 vim.g.copilot_no_tab_map = true
 vim.api.nvim_set_keymap("i", "<C-J>", 'copilot#Accept("<CR>")', { silent = true, expr = true })
@@ -560,6 +485,7 @@ vim.g.copilot_filetypes = {
 ### Keybindings
 
 **Default:**
+
 ```
 <C-]> (Ctrl+]) - Next suggestion
 <C-[> (Ctrl+[) - Previous suggestion
@@ -567,6 +493,7 @@ vim.g.copilot_filetypes = {
 ```
 
 **Custom:**
+
 ```vim
 " Remap accept to Ctrl+J
 imap <silent><script><expr> <C-J> copilot#Accept("\<CR>")
@@ -582,32 +509,36 @@ let g:copilot_no_tab_map = v:true
 
 ## Comparing Environments
 
-### Feature Matrix
+### IDE Feature Matrix
 
-| Feature | VS Code | Visual Studio | JetBrains | CLI | GitHub.com | Neovim |
-|---------|---------|---------------|-----------|-----|------------|--------|
-| Inline Suggestions | ✅ | ✅ | ✅ | ❌ | ⚠️ | ✅ |
-| Chat Interface | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Code Explanation | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Test Generation | ✅ | ✅ | ✅ | ❌ | ⚠️ | ⚠️ |
-| Multi-language | ✅ | ⚠️ | ✅ | ✅ | ✅ | ✅ |
-| Offline Mode | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+The official [Copilot feature matrix](https://docs.github.com/en/copilot/reference/copilot-feature-matrix) covers IDE support and IDE versions. The matrix is in public preview, and its version entries may lag current releases. The summary below uses the matrix's feature names and does not describe CLI or GitHub.com support.
 
-Legend: ✅ Full support | ⚠️ Limited | ❌ Not available
+| Feature               | VS Code | Visual Studio | JetBrains | Neovim |
+| --------------------- | ------- | ------------- | --------- | ------ |
+| Code completion       | ✅      | ✅            | ✅        | ✅     |
+| Chat                  | ✅      | ✅            | ✅        | ❌     |
+| Agent mode            | ✅      | ✅            | ✅        | ❌     |
+| Copilot code review   | ✅      | ✅            | ✅        | ❌     |
+| MCP                   | ✅      | ✅            | ✅        | ❌     |
+| Next edit suggestions | ✅      | ✅            | ⚠️        | ❌     |
+| Prompt files          | ✅      | ✅            | ⚠️        | ❌     |
 
-### Performance Comparison
+Legend: ✅ Supported | ⚠️ Preview | ❌ Not supported in the matrix
 
-**Suggestion Speed:**
-- VS Code: Fast (optimized)
-- Visual Studio: Fast (C# optimized)
-- JetBrains: Medium (language-specific)
-- Neovim: Fast (minimal UI)
+### Surface-Specific Workflows
 
-**Memory Usage:**
-- VS Code: ~200-500 MB
-- Visual Studio: ~500-1000 MB
-- JetBrains: ~500-1500 MB
-- Neovim: ~50-100 MB
+The CLI and GitHub.com are separate Copilot surfaces. Their capabilities should be evaluated using their own documentation rather than inferred from the IDE matrix.
+
+| Surface     | Documented workflows                                                                                                     | Important conditions                                                                                                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Copilot CLI | Interactive project tasks, test generation, tool permissions, model selection, delegation, automation, and customization | Access, organization policy, permissions, model availability, and AI-credit usage can vary. See the [Copilot CLI documentation](https://docs.github.com/en/copilot/github-copilot-in-the-cli).         |
+| GitHub.com  | Pull-request code review, review comments, suggested changes, and optional follow-up with Copilot cloud agent            | Availability, billing, organization policy, repository settings, and GitHub Actions runner access can vary. See [Copilot code review](https://docs.github.com/en/copilot/concepts/agents/code-review). |
+
+For CLI-generated tests, review the proposed changes and run the project's tests yourself. For GitHub.com code review, treat Copilot's feedback as advisory and validate it with human review.
+
+### Performance and Resource Use
+
+Response time and resource use depend on the editor version, hardware, workload, network, and selected model. There is no fixed cross-editor speed or memory estimate here; measure in the environment you plan to use.
 
 ## Best Practices by Environment
 
@@ -620,12 +551,13 @@ Legend: ✅ Full support | ⚠️ Limited | ❌ Not available
 5. **Enable auto-completions**: Faster suggestions
 
 **Example Workflow:**
+
 ```typescript
 // 1. Open workspace with related files
 // 2. Use chat to plan implementation
 // 3. Use inline suggestions for code
 // 4. Use inline chat for refinements
-// 5. Generate tests with /tests command
+// 5. Ask the available Chat or Agent workflow to propose tests, then run and review the test results
 ```
 
 ### Visual Studio Best Practices
@@ -637,6 +569,7 @@ Legend: ✅ Full support | ⚠️ Limited | ❌ Not available
 5. **Quick actions integration**: Ctrl+. with Copilot
 
 **Example Workflow:**
+
 ```csharp
 // 1. Use solution explorer context
 // 2. Generate interface in one file
@@ -653,6 +586,7 @@ Legend: ✅ Full support | ⚠️ Limited | ❌ Not available
 5. **Database integration**: DataGrip with SQL generation
 
 **Example Workflow:**
+
 ```python
 # PyCharm workflow:
 # 1. Define models in models.py
@@ -670,15 +604,11 @@ Legend: ✅ Full support | ⚠️ Limited | ❌ Not available
 5. **Save useful commands**: Create aliases
 
 **Example Workflow:**
-```bash
-# 1. Ask for command suggestion
-?? find all Python files and run black formatter
 
-# 2. Review suggested command
-find . -name "*.py" -exec black {} \;
-
-# 3. Execute if safe
-# 4. Save as alias if frequently used
+```text
+Start `copilot` from a trusted project directory.
+Ask: "Explain how this project runs its Python formatter. Do not edit files or run commands."
+Review the explanation. If you ask Copilot to make changes, inspect its permission requests and the resulting diff.
 ```
 
 ### GitHub.com Best Practices
@@ -690,6 +620,7 @@ find . -name "*.py" -exec black {} \;
 5. **Learning codebases**: Ask about unfamiliar code
 
 **Example Workflow:**
+
 ```
 # In PR review:
 # 1. Select changed code
@@ -708,6 +639,7 @@ find . -name "*.py" -exec black {} \;
 5. **Lightweight approach**: Use for focused coding
 
 **Example Workflow:**
+
 ```vim
 " 1. Open file in Neovim
 " 2. Write comment describing function
@@ -720,12 +652,14 @@ find . -name "*.py" -exec black {} \;
 ### Recommended Setup
 
 **Development:**
+
 - Primary IDE: VS Code / JetBrains (feature-rich)
 - Quick edits: GitHub.com (code review)
 - Terminal tasks: Copilot CLI (automation)
 - Remote work: Neovim (SSH sessions)
 
 **Example Day:**
+
 ```
 Morning:
 - VS Code for feature development
@@ -747,6 +681,7 @@ Evening:
 ### Common Issues
 
 **All Environments:**
+
 ```
 Issue: Suggestions not appearing
 Fix:
@@ -757,6 +692,7 @@ Fix:
 ```
 
 **VS Code Specific:**
+
 ```
 Issue: Extension conflicts
 Fix:
@@ -766,6 +702,7 @@ Fix:
 ```
 
 **JetBrains Specific:**
+
 ```
 Issue: Slow suggestions
 Fix:
@@ -775,6 +712,7 @@ Fix:
 ```
 
 **CLI Specific:**
+
 ```
 Issue: Commands not working
 Fix:
@@ -803,4 +741,4 @@ Fix:
 
 **Choose the right environment for your task and maximize productivity with GitHub Copilot!**
 
-*Each environment has unique strengths. Use the one that best fits your workflow.*
+_Each environment has unique strengths. Use the one that best fits your workflow._

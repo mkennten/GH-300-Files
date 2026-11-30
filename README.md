@@ -10,6 +10,7 @@ This repository is organized to provide easy access to various resources:
 - **Templates** - Ready-to-use prompt templates and code generation patterns
 - **Guides** - Comprehensive guides on prompt engineering, responsible AI, and best practices
 - **Workflows** - Example workflows for integrating Copilot into your development process
+- **Workflows** - [Development workflow examples](workflows/README.md) for review, testing, documentation, and GitHub Actions-based agent workflows
 
 ## 🗂️ Repository Structure
 
@@ -59,39 +60,37 @@ GH-300-Files/
   - Common patterns and anti-patterns
 
 - [**Copilot Features**](cheatsheets/copilot-features.md) - Advanced features and capabilities
-  - Code completion and suggestions
-  - Chat and inline chat
-  - Code explanation and documentation
-  - Refactoring and optimization
-  - Testing and debugging assistance
-  - Command palette actions
+- [**Copilot Features**](cheatsheets/copilot-features.md) - Interaction modes, agent review, and optional customizations
+  - Inline suggestions, next edit suggestions, Chat, and agent workflows
+  - Context, permission review, and change verification
+  - Session-specific command discovery
+  - Optional instructions, prompt files, MCP, memory, Spaces, and cloud workflows
 
 ### Templates
 
 #### Prompt Templates
-- Function generation patterns
-- Class and interface creation
-- Documentation generation
-- Test case writing
-- API integration
-- Error handling patterns
+
+#### Prompt Templates
+
+- [Function generation](templates/prompt-templates/function-generation.md)
+- [Class creation](templates/prompt-templates/class-creation.md)
 
 #### Code Snippets
-- Common programming tasks
-- Design patterns
-- Algorithm implementations
-- Data structure examples
+
+#### Code Snippets
+
+- [API examples](templates/code-snippets/api-examples.md)
 
 ### Guides
 
 Comprehensive guides for deeper understanding:
 
 - [**Getting Started**](guides/getting-started.md) - Complete beginner's guide
-  - Installing GitHub Copilot
-  - Setting up your IDE
-  - First code suggestions
-  - Understanding Copilot's behavior
-  - Troubleshooting common issues
+- [**Getting Started**](guides/getting-started.md) - Complete beginner's guide
+  - Current account and editor setup
+  - Inline suggestions, Chat, and a scoped agent exercise
+  - Explicit context, change review, and test verification
+  - Understanding Copilot's behavior and troubleshooting
 
 - [**Prompt Engineering Guide**](guides/prompt-engineering-guide.md) - Master the art of prompting
   - Principles of effective prompts
@@ -132,7 +131,11 @@ Recommended order for course materials:
    - Practice with simple code generation tasks
    - Experiment with different languages
 
-3. **Understand Responsible AI**
+3. **Practice a Scoped Agent Task**
+   - Complete [Exercise 5 in the Getting Started Guide](guides/getting-started.md#exercise-5-review-a-small-agent-task)
+   - Attach relevant files, inspect changed and untracked files, and verify test output
+
+4. **Understand Responsible AI**
    - Read the [Responsible AI Guide](guides/responsible-ai.md)
    - Learn to review and validate AI-generated code
    - Understand security and licensing implications
@@ -180,16 +183,19 @@ Recommended order for course materials:
 ## 🔗 Additional Resources
 
 ### Official Documentation
+
 - [GitHub Copilot Documentation](https://docs.github.com/en/copilot)
 - [GitHub Copilot FAQ](https://github.com/features/copilot)
 - [Microsoft Learn - GitHub Copilot](https://learn.microsoft.com/en-us/training/paths/copilot/)
 
 ### Learning Resources
+
 - [GitHub Copilot YouTube Channel](https://www.youtube.com/@GitHubCopilot)
 - [GitHub Blog - Copilot](https://github.blog/tag/github-copilot/)
 - [VS Code Copilot Extension](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)
 
 ### Community
+
 - [GitHub Community Discussions](https://github.com/orgs/community/discussions/categories/copilot)
 - [Stack Overflow - GitHub Copilot](https://stackoverflow.com/questions/tagged/github-copilot)
 
@@ -211,6 +217,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## ✉️ Contact
 
 For questions about the course or these materials:
+
 - Create an issue in this repository
 - Contact the course instructor
 
@@ -222,4 +229,4 @@ Special thanks to the GitHub Copilot team and the Microsoft Learn community for 
 
 **Happy Coding with Copilot!** 🚀✨
 
-*Supporting the Microsoft Learn GitHub Copilot Fundamentals training path*
+_Supporting the Microsoft Learn GitHub Copilot Fundamentals training path_

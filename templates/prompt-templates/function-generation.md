@@ -25,21 +25,21 @@ Templates for generating functions with GitHub Copilot.
 ```
 # Function: [FUNCTION_NAME]
 # Purpose: [DETAILED_PURPOSE]
-# 
+#
 # Parameters:
 #   - [param1]: [type] - [description]
 #   - [param2]: [type] - [description]
-# 
+#
 # Returns: [type] - [description]
-# 
+#
 # Behavior:
 #   - [behavior_point_1]
 #   - [behavior_point_2]
-# 
+#
 # Constraints:
 #   - [constraint_1]
 #   - [constraint_2]
-# 
+#
 # Examples:
 #   - [example_input] -> [example_output]
 ```
@@ -49,27 +49,27 @@ Templates for generating functions with GitHub Copilot.
 ```javascript
 // Function: calculateShippingCost
 // Purpose: Calculate total shipping cost based on weight, distance, and options
-// 
+//
 // Parameters:
 //   - weight: number - package weight in kilograms
 //   - distance: number - shipping distance in kilometers
 //   - expressShipping: boolean - whether to use express shipping
-// 
+//
 // Returns: number - total cost in USD, rounded to 2 decimal places
-// 
+//
 // Behavior:
 //   - Base cost is $5
 //   - Add $0.50 per kg
 //   - Add $0.10 per km
 //   - Double the total if express shipping selected
-// 
+//
 // Constraints:
 //   - weight and distance must be positive numbers
 //   - throw Error if invalid parameters
-// 
+//
 // Examples:
 //   - calculateShippingCost(5, 100, false) -> 17.50
-//   - calculateShippingCost(2, 50, true) -> 24.00
+//   - calculateShippingCost(2, 50, true) -> 22.00
 ```
 
 ## Async Function Template

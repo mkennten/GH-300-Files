@@ -22,6 +22,17 @@ Quick reference for crafting effective prompts to get the best results from GitH
 
 ### Detailed Pattern
 
+### Attach Chat Context Deliberately
+
+For Chat, don't assume open editor tabs are automatically attached. In VS Code, type `#` in the chat input or choose **Add Context** to attach the relevant files, folders, symbols, and test output. Keep the request limited to the behavior you want changed and the files that matter.
+
+```text
+#src/orders.py #tests/test_orders.py
+Add a test for an empty order. Do not change production code or unrelated files.
+```
+
+Available context options vary by client and session. See the [VS Code context guide](https://code.visualstudio.com/docs/chat/copilot-chat-context).
+
 ```python
 # Function: calculateTax
 # Input: income (float), tax_rate (float)
@@ -34,11 +45,13 @@ Quick reference for crafting effective prompts to get the best results from GitH
 ### Function Generation
 
 **❌ Poor:**
+
 ```javascript
 // function to get data
 ```
 
 **✅ Good:**
+
 ```javascript
 // Function to fetch user data from API endpoint
 // Parameters: userId (string)
@@ -49,11 +62,13 @@ Quick reference for crafting effective prompts to get the best results from GitH
 ### Class Creation
 
 **❌ Poor:**
+
 ```python
 # make a user class
 ```
 
 **✅ Good:**
+
 ```python
 # User class with properties: username, email, created_at
 # Methods: validate_email(), to_json(), from_json()
@@ -63,11 +78,13 @@ Quick reference for crafting effective prompts to get the best results from GitH
 ### Algorithm Implementation
 
 **❌ Poor:**
+
 ```java
 // sort function
 ```
 
 **✅ Good:**
+
 ```java
 // Implement quicksort algorithm for integer array
 // Use Lomuto partition scheme
@@ -83,13 +100,13 @@ Quick reference for crafting effective prompts to get the best results from GitH
 
 ```typescript
 // Test for email validation
-describe('EmailValidator', () => {
-  it('should accept valid email addresses', () => {
-    expect(isValidEmail('user@example.com')).toBe(true);
+describe("EmailValidator", () => {
+  it("should accept valid email addresses", () => {
+    expect(isValidEmail("user@example.com")).toBe(true);
   });
-  
-  it('should reject invalid email addresses', () => {
-    expect(isValidEmail('invalid.email')).toBe(false);
+
+  it("should reject invalid email addresses", () => {
+    expect(isValidEmail("invalid.email")).toBe(false);
   });
 });
 
@@ -144,10 +161,10 @@ describe('EmailValidator', () => {
 // Existing pattern:
 const fetchUsers = async () => {
   try {
-    const response = await api.get('/users');
+    const response = await api.get("/users");
     return response.data;
   } catch (error) {
-    logger.error('Failed to fetch users', error);
+    logger.error("Failed to fetch users", error);
     throw error;
   }
 };
@@ -229,11 +246,13 @@ interface User {
 ### Start Broad, Then Refine
 
 **First Attempt:**
+
 ```javascript
 // Function to validate password
 ```
 
 **Add Requirements:**
+
 ```javascript
 // Function to validate password with these rules:
 // - At least 8 characters
@@ -242,6 +261,7 @@ interface User {
 ```
 
 **Add More Detail:**
+
 ```javascript
 // Function to validate password with these rules:
 // - At least 8 characters long
@@ -331,21 +351,25 @@ Before submitting a prompt, ask:
 ### Effective Chat Questions
 
 **Code Explanation:**
+
 ```
 "Explain this function line by line, focusing on the algorithm used"
 ```
 
 **Optimization:**
+
 ```
 "How can I optimize this loop for better performance with large datasets?"
 ```
 
 **Debugging:**
+
 ```
 "Why might this function return undefined in some cases?"
 ```
 
 **Refactoring:**
+
 ```
 "Refactor this code to use the repository pattern"
 ```
@@ -377,7 +401,7 @@ def find_second_largest(numbers):
 // Profile and optimize for better performance
 // Consider using more efficient data structures
 function findDuplicates(array) {
-    // slow implementation
+  // slow implementation
 }
 ```
 
@@ -389,7 +413,7 @@ function findDuplicates(array) {
 // Generate comprehensive JSDoc for this function
 // Include description, parameters, returns, and examples
 function calculateCompoundInterest(principal, rate, time, frequency) {
-    // implementation
+  // implementation
 }
 ```
 
@@ -405,11 +429,13 @@ function calculateCompoundInterest(principal, rate, time, frequency) {
 Try these prompts and compare results:
 
 1. **Basic Function**
+
    ```python
    # Function to check if string is palindrome
    ```
 
 2. **With Examples**
+
    ```python
    # Function to check if string is palindrome
    # Examples: "radar" -> True, "hello" -> False
@@ -436,4 +462,4 @@ Try these prompts and compare results:
 
 ---
 
-*Master these patterns to unlock the full potential of GitHub Copilot!*
+_Master these patterns to unlock the full potential of GitHub Copilot!_
